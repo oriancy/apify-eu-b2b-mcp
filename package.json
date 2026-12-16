@@ -1,0 +1,31 @@
+{
+  "name": "@oriancy/apify-eu-b2b-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI & MCP stdio bridge exposing 6 live Oriancy Pay-Per-Event Apify Actors (EU/FR KYB, Public Tenders BOAMP+TED, Global/EU Sanctions, SEC Form D, FR RGE BTP Leads, EU TARIC HS Duties).",
+  "type": "module",
+  "bin": {
+    "apify-eu-b2b-mcp": "./bin/cli.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "mcp-server",
+    "model-context-protocol",
+    "b2b-data",
+    "sanctions-screening",
+    "sec-form-d",
+    "taric",
+    "kyb",
+    "public-tenders"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oriancy/apify-eu-b2b-mcp.git"
+  },
+  "homepage": "https://apify.com/oriancy"
+}

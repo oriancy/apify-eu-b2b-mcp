@@ -1,0 +1,123 @@
+{
+  "repo": "apify-eu-b2b-mcp",
+  "generatedAt": "2026-12-16T16:15:02.432Z",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "nodeVersion": "v22.23.4"
+  },
+  "parity": {
+    "totalChecks": 13,
+    "passed": 13,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "CLI --help exact stdout & exit code",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI no-args help exact stdout",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI list (all 6 Apify actors) exact JSON & string parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run eu_fr_kyb_compliance offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run eu_fr_public_tenders offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run global_eu_sanctions_screening offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run sec_form_d_funding_signals offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run fr_rge_btp_lead_enricher offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run eu_taric_hs_duty_oracle offline (APIFY_TOKEN_REQUIRED) exact parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI run unknown actor exits non-zero in both Node & Rust",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio (--mcp) full JSON-RPC 2.0 session parity",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio (mcp) full JSON-RPC 2.0 session parity",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio malformed JSON parse error (-32700) parity",
+        "status": "PASS"
+      }
+    ]
+  },
+  "footprint": {
+    "nodeSourceBytes": 9243,
+    "nodeRuntimeBinaryBytes": 113002944,
+    "nodeRuntimeBinaryMb": 107.77,
+    "rustBinaryBytes": 387568,
+    "rustBinaryKb": 378.48
+  },
+  "benchmarks": {
+    "cliList": {
+      "command": "list",
+      "beforeNode": {
+        "runs": 10,
+        "p50Ms": 32.6,
+        "minMs": 31.51,
+        "maxMs": 37.17,
+        "meanMs": 33.03,
+        "peakRssBytes": 42778624,
+        "peakRssMb": 40.8
+      },
+      "afterRust": {
+        "runs": 10,
+        "p50Ms": 2.21,
+        "minMs": 2.11,
+        "maxMs": 2.3,
+        "meanMs": 2.2,
+        "peakRssBytes": 1884160,
+        "peakRssMb": 1.8
+      },
+      "speedupP50x": 14.75,
+      "rssReductionx": 22.7
+    },
+    "mcpStdioSession": {
+      "command": "--mcp (8 JSON-RPC lines)",
+      "beforeNode": {
+        "runs": 10,
+        "p50Ms": 32,
+        "minMs": 30.97,
+        "maxMs": 33.91,
+        "meanMs": 32.19,
+        "peakRssBytes": 43040768,
+        "peakRssMb": 41.05
+      },
+      "afterRust": {
+        "runs": 10,
+        "p50Ms": 2.34,
+        "minMs": 2.27,
+        "maxMs": 2.4,
+        "meanMs": 2.34,
+        "peakRssBytes": 1982464,
+        "peakRssMb": 1.89
+      },
+      "speedupP50x": 13.68,
+      "rssReductionx": 21.71
+    }
+  }
+}

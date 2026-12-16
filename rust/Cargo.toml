@@ -1,0 +1,16 @@
+[package]
+name = "apify-eu-b2b-mcp"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Native Rust CLI & MCP stdio bridge exposing 6 live Oriancy Pay-Per-Event Apify Actors."
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "abort"

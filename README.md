@@ -1,5 +1,7 @@
 # Apify EU & B2B Compliance / Signals MCP Bridge (MIT)
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/@oriancy/apify-eu-b2b-mcp/badge)](https://glama.ai/mcp/servers/@oriancy/apify-eu-b2b-mcp)
+
 Zero-dependency open-source (**MIT**) Node.js **CLI** & **Model Context Protocol (MCP) stdio server** exposing all **6 live Pay-Per-Event Oriancy Apify Actors** directly inside **Claude Desktop, Cursor, Windsurf, Codex, n8n, Make**, and Node.js pipelines.
 
 Zero browser scraping overhead (pure official HTTP registries), zero fixed monthly subscription (strict **Pay-Per-Event** on Apify).

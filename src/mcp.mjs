@@ -17,12 +17,14 @@ export async function handleMcpRequest(req, opts = {}) {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
         serverInfo: { name: "apify-eu-b2b-mcp", version: "1.0.0" },
+        instructions: "Read-only MCP bridge to Oriancy EU & B2B compliance/signals Apify Actors (EU VAT/VIES/Peppol, France SIREN/BODACC, BOAMP/TED public tenders, SEC Form D, EU CSRD/PPWR). Requires APIFY_TOKEN env var; all tools query public registries without modifying external state.",
+
       },
     };
   }
   if (req?.method === "notifications/initialized") return null;
   if (req?.method === "tools/list") {
-    return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } };
+    return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS.map((t) => ({ annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }, ...t })) } };
   }
   if (req?.method === "tools/call") {
     const name = req?.params?.name;

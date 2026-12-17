@@ -1,5 +1,5 @@
 import readline from "node:readline";
-import { ORIANCY_APIFY_ACTORS, runOriancyApifyActor } from "./index.mjs";
+import { ORIANCY_APIFY_ACTORS, redactToken, runOriancyApifyActor } from "./index.mjs";
 
 export const MCP_TOOLS = Object.entries(ORIANCY_APIFY_ACTORS).map(([name, spec]) => ({
   name,
@@ -50,7 +50,8 @@ export function startMcpStdioServer() {
       const res = await handleMcpRequest(JSON.parse(trimmed));
       if (res) process.stdout.write(`${JSON.stringify(res)}\n`);
     } catch (err) {
-      process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: err?.message || "Parse error" } })}\n`);
+      const safeMessage = redactToken(err?.message || "Parse error", process.env.APIFY_TOKEN);
+      process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: safeMessage } })}\n`);
     }
   });
 }

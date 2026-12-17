@@ -91,10 +91,37 @@ export const ORIANCY_APIFY_ACTORS = Object.freeze({
   },
 });
 
+export function buildActorRunUrl(slug) {
+  return `https://api.apify.com/v2/acts/${encodeURIComponent(slug.replace("/", "~"))}/run-sync-get-dataset-items`;
+}
+
+export function redactToken(text, token) {
+  const str = String(text ?? "");
+  if (typeof token !== "string") return str;
+  const trimmed = token.trim();
+  const candidates = [
+    ...new Set(
+      [
+        token,
+        trimmed,
+        encodeURIComponent(token),
+        encodeURIComponent(trimmed),
+      ].filter(Boolean)
+    ),
+  ].sort((a, b) => b.length - a.length);
+  let out = str;
+  for (const candidate of candidates) {
+    out = out.split(candidate).join("[REDACTED]");
+  }
+  return out;
+}
+
 export async function runOriancyApifyActor(toolKey, input = {}, { token = process.env.APIFY_TOKEN, fetchImpl = fetch } = {}) {
   const spec = ORIANCY_APIFY_ACTORS[toolKey];
   if (!spec) throw new Error(`Unknown Oriancy Apify actor key: ${toolKey}`);
-  if (!token) {
+  const rawToken = typeof token === "string" ? token : "";
+  const trimmedToken = rawToken.trim();
+  if (!trimmedToken) {
     return {
       ok: false,
       error: "APIFY_TOKEN_REQUIRED",
@@ -103,16 +130,40 @@ export async function runOriancyApifyActor(toolKey, input = {}, { token = proces
       storeUrl: spec.storeUrl,
     };
   }
-  const url = `https://api.apify.com/v2/acts/${encodeURIComponent(spec.slug.replace("/", "~"))}/run-sync-get-dataset-items?token=${encodeURIComponent(token)}`;
-  const res = await fetchImpl(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(input),
-    signal: AbortSignal.timeout(90_000),
-  });
-  const text = await res.text();
+  if (/[\r\n]/.test(trimmedToken)) {
+    return {
+      ok: false,
+      error: "INVALID_APIFY_TOKEN",
+      message: "APIFY_TOKEN must not contain newline characters",
+      actor: spec.slug,
+      storeUrl: spec.storeUrl,
+    };
+  }
+  const url = buildActorRunUrl(spec.slug);
+  let res;
+  let text;
+  try {
+    res = await fetchImpl(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${trimmedToken}`,
+      },
+      body: JSON.stringify(input),
+      signal: AbortSignal.timeout(90_000),
+    });
+    text = await res.text();
+  } catch (err) {
+    throw new Error(redactToken(err?.message || String(err), rawToken));
+  }
   if (!res.ok) {
-    return { ok: false, status: res.status, actor: spec.slug, storeUrl: spec.storeUrl, error: text.slice(0, 400) };
+    return {
+      ok: false,
+      status: res.status,
+      actor: spec.slug,
+      storeUrl: spec.storeUrl,
+      error: redactToken(text, rawToken).slice(0, 400),
+    };
   }
   let items = [];
   try { items = JSON.parse(text); } catch { items = [{ raw: text }]; }
